@@ -17,14 +17,20 @@ const experience = [
   {
     role: "Laboratory Teaching Assistant",
     company: "Faculty of Computer Science and Engineering",
-    period: "October 2025 - May 2026",
-    description: "Working as a Laboratory Teaching Assistant at FCSE was an invaluable learning opportunity that greatly strengthened both my technical foundation and soft skills. Assisting students through coursework forced me to master core concepts from first principles and articulate solutions clearly under pressure. It was a hugely rewarding experience that built my confidence in technical communication, leadership, and collaborative problem-solving."
+    period: "Oct 2025 - May 2026",
+    description: "Working as a Laboratory Teaching Assistant at FCSE strengthened my technical foundation by pushing me to master core concepts from first principles, while building my confidence in communication, leadership, and collaborative problem-solving."
   },
   {
     role: "Vezilka AI Factory Antenna",
     company: "Faculty of Computer Science and Engineering",
-    period: "January 2025 - present",
-    description: "As part of a collaborative student team on the Vezilka AI Factory Antenna project, I helped design and build an automated workflow in n8n that transforms raw course materials into structured Jupyter Notebooks (.ipynb). Working closely with my peers allowed us to streamline content pipeline generation by leveraging LLM orchestration and workflow automation tools. This hands-on experience deepened my practical knowledge of AI integration, pipeline automation, and agile team collaboration on complex data engineering tasks."
+    period: "Jan 2026 - Dec 2026",
+    description: "Built an automated n8n pipeline with a student team for the Vezilka AI Factory Antenna project, using LLM orchestration to transform raw course materials into structured Jupyter Notebooks."
+  },
+  {
+    role: "Vezilka Aj-Hak Hackathon",
+    company: "Faculty of Computer Science and Engineering",
+    period: "Dec 12, 2026",
+    description: "In my first hackathon, I collaborated with a team to build a medical RAG system using Vezilka-hosted models to turn patient logs into structured summaries for doctors, sharpening my rapid prototyping, teamwork, and technical communication skills."
   }
 ];
 
@@ -37,7 +43,7 @@ const education = [
   {
     degree: "SOU Gimnazija Josip Broz Tito - Bitola",
     period: "2019 — 2023",
-    description: "Studying in the Natural Sciences and Mathematics track provided me with a rigorous foundation in analytical thinking, advanced mathematics, and systematic problem-solving. It sparked my passion for tackling complex logic challenges and prepared me seamlessly for the technical demands of software engineering."
+    description: "Studying in the Natural Sciences and Mathematics track provided me with a rigorous foundation in analytical thinking, advanced mathematics, and systematic problem-solving."
   }
 ];
 
@@ -45,15 +51,15 @@ const education = [
 const skillCategories = [
   {
     category: "Languages",
-    skills: ["JavaScript", "Python", "Java", "C++", "SQL, C#", "HTML", "CSS"]
+    skills: ["JavaScript", "Python", "Java", "C++", "SQL", "C#", "HTML", "CSS", "PHP"]
   },
   {
     category: "Frameworks & Backend",
-    skills: ["Astro", "Spring Boot", "Django", ".NET Core"]
+    skills: ["Astro", "Spring Boot", "Django", ".NET Core", "FastAPI", "Laravel"]
   },
   {
     category: "Tools & DevOps",
-    skills: ["Docker", "Git", "Tailwind CSS"]
+    skills: ["Docker", "Git", "GitHub Actions", "Kubernetes", "n8n"]
   }
 ];
 
@@ -74,7 +80,7 @@ const projects = [
   },
   {
     title: "DocuMind: RAG Question-Answering System",
-    description: "Built an end-to-end Retrieval-Augmented Generation application that lets users ask questions over their own documents and receive grounded, source-cited answers. Developed the backend as a FastAPI service that handles document ingestion, chunking and embedding, stores vectors in pgvector, and retrieves relevant passages to pass to an LLM for answer generation. Containerized the full stack (API, vector database, frontend) with Docker and Docker Compose, automated testing, image builds and delivery with GitHub Actions, and deployed the system on Kubernetes using Deployments, Services, Ingress, ConfigMaps, Secrets and persistent storage.",
+    description: "Built an end-to-end RAG application that answers user questions over uploaded documents with source citations, powered by a FastAPI backend, pgvector embeddings, and an LLM pipeline. Containerized the full stack with Docker Compose, automated CI/CD via GitHub Actions, and deployed to Kubernetes with Ingress, Secrets, ConfigMaps, and persistent storage.",
     tags: ["Python", "FastAPI", "RAG", "LLM", "Docker", "Kubernetes", "GitHub Actions"],
     githubUrl: "https://github.com/isidoraisidora/documind"
   },
@@ -111,6 +117,12 @@ const projects = [
     tags: ["React", "Next.js", "Tailwind CSS"],
     githubUrl: "https://github.com/isidoraisidora/budget-tracker",
     liveUrl: "https://pocket-budget-tracker.vercel.app/"
+  },
+    {
+    title: "Course Generator",
+    description: "Developed Course Builder, a FastAPI and Dockerized app that generates cited, week-by-week self-study courses from Wikipedia, Project Gutenberg, and arXiv using LLM orchestration, Pydantic validation, and Redis caching, with automated GitHub Actions CI.",
+    tags: ["FastAPI", "Docker", "Redis", "LLM Orchestration", "GitHub Actions"],
+    githubUrl: "https://github.com/isidoraisidora/course-generation"
   }
 ];
 ---
@@ -149,7 +161,7 @@ const projects = [
         </div>
         <div class="mini-metrics">
           <div>
-            <strong>5+</strong>
+            <strong>10+</strong>
             <span>projects</span>
           </div>
           <div>
@@ -340,9 +352,9 @@ const projects = [
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
+      width: calc(100% + 48px);
+      margin-left: -24px;
+      margin-right: -24px;
       padding: 18px 24px;
       border-bottom: 1px solid rgba(18, 54, 44, 0.12);
       background: rgba(255, 255, 255, 0.9);
@@ -417,7 +429,7 @@ const projects = [
 
     .hero-panel {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       gap: 32px;
       align-items: center;
       padding: 32px;
@@ -614,7 +626,7 @@ const projects = [
 
     .experience-item {
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
       gap: 20px;
       padding: 22px 20px;
       border: 1px solid rgba(18, 54, 44, 0.12);
@@ -814,6 +826,52 @@ const projects = [
       .site-footer {
         flex-direction: column;
         align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .experience-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-shell {
+        padding: 0 16px 48px;
+      }
+
+      .portfolio-nav {
+        width: calc(100% + 32px);
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 14px 16px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 10px 14px;
+        padding-right: 0;
+      }
+
+      .hero-panel {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+      }
+
+      .photo-placeholder {
+        min-height: 260px;
+      }
+
+      .experience-item,
+      .contact-card {
+        padding: 18px;
+      }
+
+      .contact-row a {
+        overflow-wrap: anywhere;
       }
     }
   </style>
